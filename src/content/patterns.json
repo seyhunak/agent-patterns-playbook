@@ -1,0 +1,1860 @@
+[
+ {
+  "n": 1,
+  "h": 150,
+  "labels": [],
+  "name": "One call",
+  "where": "Can one call do it?",
+  "tag": "Everything the model needs goes in at once, and one answer comes out",
+  "title": "Try one good call before you build anything",
+  "lead": "Give one model the task, the facts and a few examples in a single request. It is the cheapest design, the easiest to test and the one people skip too often.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "The task"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "m",
+    "One model call"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "p",
+    "Check the format"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Answer"
+   ],
+   [
+    162,
+    98,
+    120,
+    50,
+    "r",
+    "Facts and examples"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "d",
+    "Fails: a person"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     394,
+     50
+    ],
+    [
+     394,
+     98
+    ]
+   ]
+  ],
+  "how": [
+   "Look the facts up first with code, and put them in the request.",
+   "Add two or three good examples, and say what a good answer looks like.",
+   "Measure it on 50 real cases. Only then decide whether you need more."
+  ],
+  "code": [
+   "facts = lookup(case.customer, case.order)       # code fetches, the model does not",
+   "answer = model(TASK + EXAMPLES + facts + case.text)",
+   "if not valid(answer): return ask_person(case)",
+   "return answer"
+  ],
+  "chart": {
+   "title": "Average score when the same task was given in one go, or bit by bit",
+   "labels": [
+    "All at once",
+    "Over several messages"
+   ],
+   "series": [
+    "Score"
+   ],
+   "values": [
+    [
+     90,
+     65
+    ]
+   ],
+   "hi": [
+    0
+   ],
+   "unit": "%",
+   "max": 104
+  },
+  "chartsrc": "Source: LLMs Get Lost In Multi-Turn Conversation, 2025.{1} Six kinds of task, simulated users.",
+  "evidence": "Models guessed early and then built on the guess. So collect the facts before you call the model, and start again with a complete request when a conversation has gone wrong.",
+  "stat": "90% → 65%",
+  "statText": "average score when the same task was given over several messages instead of all at once",
+  "short": "LLMs Get Lost In Multi-Turn Conversation, 2025. Simulated users, six kinds of task.",
+  "use": [
+   "The task fits on a page or two",
+   "You can fetch the facts first",
+   "Somebody reads the answer"
+  ],
+  "avoid": [
+   "The facts depend on earlier answers",
+   "Several rules must all be exact",
+   "It mixes unrelated jobs"
+  ],
+  "fail": [
+   [
+    "The request grows with every exception",
+    "Split off one step, and make a chain (2)"
+   ],
+   [
+    "It skips an instruction in the middle",
+    "Fewer instructions, and code for exact rules"
+   ],
+   [
+    "Nobody measured it",
+    "Test 50 real cases before you add anything"
+   ]
+  ],
+  "cost": "Lowest",
+  "speed": "Seconds",
+  "decides": "Code",
+  "best": "Drafts, labels, summaries",
+  "weak": "Too much in one request",
+  "notes": "Start here. Put the task, the facts and a few examples into one request and measure it on 50 real cases. In one study with simulated users, models scored 90 percent on average when they got everything at once, and 65 percent when the same information came over several messages. They guessed early and then built on the guess."
+ },
+ {
+  "n": 2,
+  "h": 150,
+  "labels": [],
+  "name": "Fixed chain",
+  "where": "Do you know the path?",
+  "tag": "Code runs the same steps in the same order, and checks between them",
+  "title": "If you know the steps, write them down",
+  "lead": "Split the job into steps that always run in the same order. Each step has one task, and code checks the result before the next one starts. Most back-office work fits this shape.",
+  "nodes": [
+   [
+    0,
+    0,
+    100,
+    50,
+    "q",
+    "A case"
+   ],
+   [
+    130,
+    0,
+    105,
+    50,
+    "m",
+    "Read it"
+   ],
+   [
+    265,
+    0,
+    105,
+    50,
+    "p",
+    "Check"
+   ],
+   [
+    400,
+    0,
+    105,
+    50,
+    "m",
+    "Write the reply"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Finished case"
+   ],
+   [
+    265,
+    98,
+    105,
+    50,
+    "d",
+    "Fails: a person"
+   ],
+   [
+    400,
+    98,
+    105,
+    50,
+    "r",
+    "Rules and examples"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     100,
+     25
+    ],
+    [
+     130,
+     25
+    ]
+   ],
+   [
+    [
+     235,
+     25
+    ],
+    [
+     265,
+     25
+    ]
+   ],
+   [
+    [
+     370,
+     25
+    ],
+    [
+     400,
+     25
+    ]
+   ],
+   [
+    [
+     505,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     317,
+     50
+    ],
+    [
+     317,
+     98
+    ]
+   ],
+   [
+    [
+     452,
+     98
+    ],
+    [
+     452,
+     50
+    ]
+   ]
+  ],
+  "how": [
+   "Write the steps as you would explain them to a new colleague.",
+   "Give exact work to code: sums, dates, lookups, permissions.",
+   "Check after each step, and stop the case at the first failure."
+  ],
+  "code": [
+   "claim = read(case)",
+   "if not check_claim(claim): return ask_person(case, \"claim\")",
+   "amount = calculate(claim, CONTRACT)             # code, not a model",
+   "reply = write(claim, amount)",
+   "return reply if check_reply(reply, amount) else ask_person(case, \"reply\")"
+  ],
+  "chart": {
+   "title": "Software bugs fixed with the same model, by design",
+   "labels": [
+    "Three fixed steps, $0.70 each",
+    "Free agent with tools, $2.53 each"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     32.0,
+     18.3
+    ]
+   ],
+   "hi": [
+    0
+   ],
+   "unit": "%",
+   "max": 37
+  },
+  "chartsrc": "Source: Agentless, 2024.{2} 300 public bug reports. The authors tested their own method.",
+  "evidence": "The simple version fixed more bugs for less money. Newer models and agents do much better on this test, so take the lesson and not the numbers: compare with a fixed chain first.",
+  "stat": "32% vs 18%",
+  "statText": "of bugs fixed by three fixed steps, and by a free agent with the same model at 3.6 times the cost",
+  "short": "Agentless, 2024. 300 bug reports. The authors tested their own method. Newer agents do better.",
+  "use": [
+   "The order never changes",
+   "You must explain each result",
+   "Parts of the work are exact"
+  ],
+  "avoid": [
+   "Most cases need an exception",
+   "Steps exist only to look thorough",
+   "Nothing is checked in between"
+  ],
+  "fail": [
+   [
+    "Small errors multiply",
+    "Check after each step, or merge steps"
+   ],
+   [
+    "A bad first step spoils the rest",
+    "Put the strictest check first"
+   ],
+   [
+    "Exceptions turn it into a maze",
+    "Add a router (3) for the main types"
+   ]
+  ],
+  "cost": "Low",
+  "speed": "Seconds per step",
+  "decides": "Code",
+  "best": "Casework with a fixed order",
+  "weak": "Errors that multiply",
+  "notes": "If you can write down the steps, do that, and let code run them. In a 2024 study, three fixed steps fixed 32 percent of a set of public bugs at 70 cents each. A free agent with the same model fixed 18 percent at 2 dollars 53. The authors tested their own method, and newer agents do much better, so take the lesson and not the numbers."
+ },
+ {
+  "n": 3,
+  "h": 150,
+  "labels": [],
+  "name": "Router",
+  "where": "Do you know the path?",
+  "tag": "One small decision sends each case down the right path",
+  "title": "Decide the type once, then keep it simple",
+  "lead": "A small model or a rule looks at the case and picks one of a few paths. Easy cases get a cheap path, hard ones a better model, and unclear ones a person.",
+  "nodes": [
+   [
+    0,
+    49,
+    110,
+    50,
+    "q",
+    "A request"
+   ],
+   [
+    162,
+    49,
+    120,
+    50,
+    "m",
+    "Which type is it?"
+   ],
+   [
+    334,
+    0,
+    140,
+    40,
+    "p",
+    "Status: a lookup"
+   ],
+   [
+    334,
+    54,
+    140,
+    40,
+    "m",
+    "Question: a model"
+   ],
+   [
+    334,
+    108,
+    140,
+    40,
+    "d",
+    "Unclear: a person"
+   ],
+   [
+    543,
+    49,
+    131,
+    50,
+    "a",
+    "Answer"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     74
+    ],
+    [
+     162,
+     74
+    ]
+   ],
+   [
+    [
+     282,
+     74
+    ],
+    [
+     334,
+     74
+    ]
+   ],
+   [
+    [
+     308,
+     74
+    ],
+    [
+     308,
+     20
+    ],
+    [
+     334,
+     20
+    ]
+   ],
+   [
+    [
+     308,
+     74
+    ],
+    [
+     308,
+     128
+    ],
+    [
+     334,
+     128
+    ]
+   ],
+   [
+    [
+     474,
+     74
+    ],
+    [
+     543,
+     74
+    ]
+   ],
+   [
+    [
+     474,
+     20
+    ],
+    [
+     508,
+     20
+    ],
+    [
+     508,
+     74
+    ]
+   ],
+   [
+    [
+     474,
+     128
+    ],
+    [
+     508,
+     128
+    ],
+    [
+     508,
+     74
+    ]
+   ]
+  ],
+  "how": [
+   "List three to six types that really need different treatment.",
+   "Use a rule if a form field already tells you the type.",
+   "Add “unclear” as a type, and count how often it is used."
+  ],
+  "code": [
+   "kind = case.form_type or classify(case, KINDS + [\"unclear\"])",
+   "path = {\"status\": lookup, \"question\": answer, \"refund\": refund_chain}",
+   "return path[kind](case) if kind in path else ask_person(case)",
+   "                                              # code owns the list of paths"
+  ],
+  "chart": {
+   "title": "How many times cheaper a good router was than picking at random",
+   "labels": [
+    "Chat questions, at 95% of quality",
+    "School maths, at 87%",
+    "Exam questions, at 92%"
+   ],
+   "series": [
+    "Times"
+   ],
+   "values": [
+    [
+     3.66,
+     1.49,
+     1.41
+    ]
+   ],
+   "hi": [
+    0
+   ],
+   "unit": "",
+   "max": 4.3,
+   "dp": 2
+  },
+  "chartsrc": "Source: RouteLLM, 2024.{3} Choosing between a large and a small model. Quality is relative to the large one.",
+  "evidence": "The saving depended heavily on the kind of question, and it was never free: quality fell by 5% to 13%. Test the router on your own cases, and by type.",
+  "stat": "1.4 to 3.7×",
+  "statText": "cheaper than random routing, for 87% to 95% of the large model’s quality",
+  "short": "RouteLLM, 2024. Two models, three public tests.",
+  "use": [
+   "Types need different treatment",
+   "Many cases are easy",
+   "Some types are risky"
+  ],
+  "avoid": [
+   "Types overlap",
+   "One path would do for all",
+   "Nobody checks the choice"
+  ],
+  "fail": [
+   [
+    "A hard case takes the easy path",
+    "Test the router alone, type by type"
+   ],
+   [
+    "New types are forced into old ones",
+    "Allow “unclear”, and read those weekly"
+   ],
+   [
+    "The list of types keeps growing",
+    "Merge types that get the same treatment"
+   ]
+  ],
+  "cost": "One small call",
+  "speed": "Under a second",
+  "decides": "A model, once",
+  "best": "Mixed inboxes",
+  "weak": "A wrong turn, unnoticed",
+  "notes": "A router makes one small decision and then gets out of the way. It can save money by sending easy cases to a small model. In one study a good router was between 1.4 and 3.7 times cheaper than random routing, while keeping 87 to 95 percent of the large model's quality. The saving depended on the kind of question. Test the router on its own, type by type."
+ },
+ {
+  "n": 4,
+  "h": 150,
+  "labels": [],
+  "name": "Side by side",
+  "where": "Do you know the path?",
+  "tag": "Several calls run at the same time, and code puts the answers together",
+  "title": "Split the work, or ask twice and count",
+  "lead": "Run several calls at once. Either each one does a different part, which saves time, or all of them answer the same question and code counts the votes, which catches some mistakes.",
+  "nodes": [
+   [
+    0,
+    49,
+    110,
+    50,
+    "q",
+    "A case"
+   ],
+   [
+    162,
+    0,
+    120,
+    40,
+    "m",
+    "Answer 1"
+   ],
+   [
+    162,
+    54,
+    120,
+    40,
+    "m",
+    "Answer 2"
+   ],
+   [
+    162,
+    108,
+    120,
+    40,
+    "m",
+    "Answer 3"
+   ],
+   [
+    334,
+    49,
+    120,
+    50,
+    "p",
+    "Count the votes"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Most agree"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "d",
+    "No majority: a person"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     74
+    ],
+    [
+     162,
+     74
+    ]
+   ],
+   [
+    [
+     136,
+     74
+    ],
+    [
+     136,
+     20
+    ],
+    [
+     162,
+     20
+    ]
+   ],
+   [
+    [
+     136,
+     74
+    ],
+    [
+     136,
+     128
+    ],
+    [
+     162,
+     128
+    ]
+   ],
+   [
+    [
+     282,
+     74
+    ],
+    [
+     334,
+     74
+    ]
+   ],
+   [
+    [
+     282,
+     20
+    ],
+    [
+     308,
+     20
+    ],
+    [
+     308,
+     74
+    ]
+   ],
+   [
+    [
+     282,
+     128
+    ],
+    [
+     308,
+     128
+    ],
+    [
+     308,
+     74
+    ]
+   ],
+   [
+    [
+     454,
+     74
+    ],
+    [
+     500,
+     74
+    ],
+    [
+     500,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     74
+    ],
+    [
+     500,
+     74
+    ],
+    [
+     500,
+     123
+    ],
+    [
+     543,
+     123
+    ]
+   ]
+  ],
+  "how": [
+   "Split only parts that do not need each other’s results.",
+   "For votes, ask for short answers that code can compare.",
+   "Use an odd number of votes, and send a split vote to a person."
+  ],
+  "code": [
+   "parts = run_together(check_price(c), check_terms(c), check_dates(c))   # split",
+   "votes = run_together(*[model(QUESTION + c.text) for _ in range(3)])    # or vote",
+   "answer, count = most_common(votes)",
+   "return answer if count >= 2 else ask_person(c, votes)"
+  ],
+  "chart": {
+   "title": "School maths problems solved",
+   "labels": [
+    "One answer",
+    "Three answers, voting",
+    "Nine answers, debating",
+    "Nine answers, voting"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     76.7,
+     82.5,
+     83.0,
+     88.2
+    ]
+   ],
+   "hi": [
+    1,
+    3
+   ],
+   "unit": "%",
+   "max": 100
+  },
+  "chartsrc": "Source: Large Language Models Cannot Self-Correct Reasoning Yet, 2024.{4} One older model.",
+  "evidence": "With the same number of answers, a plain vote beat agents that discussed the problem with each other. Votes help less when the model makes the same mistake every time.",
+  "stat": "88% vs 83%",
+  "statText": "of maths problems solved by nine answers and a vote, and by nine answers with a debate",
+  "short": "Large Language Models Cannot Self-Correct Reasoning Yet, 2024. School maths, one older model.",
+  "use": [
+   "Parts are independent",
+   "Waiting time matters",
+   "Answers are short and comparable"
+  ],
+  "avoid": [
+   "Parts depend on each other",
+   "The error is always the same",
+   "Long texts must be merged"
+  ],
+  "fail": [
+   [
+    "All votes share one mistake",
+    "Vote with a different model or method"
+   ],
+   [
+    "Parts contradict each other",
+    "Let code compare shared facts"
+   ],
+   [
+    "The slowest call decides the time",
+    "Set a time limit, and a rule for gaps"
+   ]
+  ],
+  "cost": "Times the number of calls",
+  "speed": "As slow as the slowest",
+  "decides": "Code",
+  "best": "Separate checks, short answers",
+  "weak": "Shared mistakes",
+  "notes": "Run calls at the same time for two reasons: to split the work, or to vote. In a test on school maths, one answer was right 77 percent of the time, a vote of nine 88 percent, and nine answers from agents that debated 83 percent. So count votes before you build a debate. Votes help less when the model makes the same mistake every time."
+ },
+ {
+  "n": 5,
+  "h": 150,
+  "labels": [
+   [
+    482,
+    18,
+    "Yes"
+   ],
+   [
+    402,
+    78,
+    "No"
+   ]
+  ],
+  "name": "Draft and test",
+  "where": "Can something test the answer?",
+  "tag": "A draft goes back with the reason it failed, a fixed number of times",
+  "title": "A loop needs a real test, not an opinion",
+  "lead": "The model writes a draft, something tests it, and the model fixes what failed. It works well when the test is real: code that runs, a sum that adds up, a rule that holds.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "The task"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "m",
+    "Write or fix"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "p",
+    "Run the test"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Passed"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "r",
+    "What failed, exactly"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "d",
+    "Out of tries: a person"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     394,
+     50
+    ],
+    [
+     394,
+     98
+    ]
+   ],
+   [
+    [
+     334,
+     123
+    ],
+    [
+     222,
+     123
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     454,
+     123
+    ],
+    [
+     543,
+     123
+    ]
+   ]
+  ],
+  "how": [
+   "Find a test that does not depend on the writer’s opinion.",
+   "Send back the exact failure, not “please improve”.",
+   "Stop after two or three tries, and keep the best draft."
+  ],
+  "code": [
+   "draft = model(task)",
+   "for _ in range(MAX_TRIES):                       # 2 or 3",
+   "    failures = run_tests(draft)                  # code, sources, rules",
+   "    if not failures: return draft",
+   "    draft = model(task, draft, failures)",
+   "return ask_person(task, draft, failures)"
+  ],
+  "chart": {
+   "title": "School maths problems right after a review",
+   "labels": [
+    "First answer",
+    "After reviewing itself once",
+    "After reviewing itself twice",
+    "Told which answers were wrong"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     95.5,
+     91.5,
+     89.0,
+     97.5
+    ]
+   ],
+   "hi": [
+    3
+   ],
+   "unit": "%",
+   "max": 112
+  },
+  "chartsrc": "Source: Large Language Models Cannot Self-Correct Reasoning Yet, 2024.{4} GPT-4, 200 problems.",
+  "evidence": "Asked to review itself without new information, the model changed right answers into wrong ones. When it was told which answers were wrong, the loop helped.",
+  "stat": "95.5% → 89%",
+  "statText": "right answers after a model reviewed its own work twice, with no outside test",
+  "short": "Large Language Models Cannot Self-Correct Reasoning Yet, 2024. School maths, GPT-4.",
+  "use": [
+   "Code can test the result",
+   "Failures can be explained",
+   "A second try is cheap"
+  ],
+  "avoid": [
+   "The writer grades itself",
+   "“Better” is a matter of taste",
+   "There is no limit on tries"
+  ],
+  "fail": [
+   [
+    "It passes the test and misses the point",
+    "Add cases from real failures to the test"
+   ],
+   [
+    "It goes round in circles",
+    "Limit the tries, and call a person"
+   ],
+   [
+    "The reviewer likes everything",
+    "Test it with drafts you know are bad"
+   ]
+  ],
+  "cost": "Times the number of tries",
+  "speed": "Seconds to minutes",
+  "decides": "A test",
+  "best": "Code, queries, structured text",
+  "weak": "A test that proves little",
+  "notes": "A loop is only as good as its test. In this study a strong model got 95.5 percent of maths problems right at first. After reviewing its own answers twice, without any new information, it was down to 89 percent, because it changed right answers. When it was told which ones were wrong, it reached 97.5. So use tests that run, not a request to improve."
+ },
+ {
+  "n": 6,
+  "h": 150,
+  "labels": [],
+  "name": "Tool loop",
+  "where": "Is the path unknown?",
+  "tag": "The model picks the next step, code runs it, and the result goes back",
+  "title": "Give one agent few tools and hard limits",
+  "lead": "This is what most people call an agent. The model chooses a tool, sees the result and chooses again, until it is done. Use it when the steps depend on what turns up.",
+  "nodes": [
+   [
+    0,
+    54,
+    110,
+    44,
+    "q",
+    "A goal"
+   ],
+   [
+    162,
+    54,
+    120,
+    44,
+    "m",
+    "Pick the next step"
+   ],
+   [
+    334,
+    54,
+    120,
+    44,
+    "p",
+    "Code runs the tool"
+   ],
+   [
+    162,
+    0,
+    120,
+    34,
+    "r",
+    "Limits and rights"
+   ],
+   [
+    543,
+    54,
+    131,
+    44,
+    "d",
+    "Risky step: a person"
+   ],
+   [
+    543,
+    108,
+    131,
+    42,
+    "a",
+    "Done"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     76
+    ],
+    [
+     162,
+     76
+    ]
+   ],
+   [
+    [
+     282,
+     68
+    ],
+    [
+     334,
+     68
+    ]
+   ],
+   [
+    [
+     334,
+     86
+    ],
+    [
+     282,
+     86
+    ]
+   ],
+   [
+    [
+     222,
+     34
+    ],
+    [
+     222,
+     54
+    ]
+   ],
+   [
+    [
+     454,
+     76
+    ],
+    [
+     543,
+     76
+    ]
+   ],
+   [
+    [
+     222,
+     98
+    ],
+    [
+     222,
+     129
+    ],
+    [
+     543,
+     129
+    ]
+   ]
+  ],
+  "how": [
+   "Start with three to seven tools that match real tasks.",
+   "Set limits in code: steps, minutes, money, and what it may change.",
+   "Log every step, so that you can see where it went wrong."
+  ],
+  "code": [
+   "while steps < MAX_STEPS and cost < MAX_COST:",
+   "    step = model(goal, history, TOOLS)",
+   "    if step.done: return step.answer",
+   "    if risky(step): approve_or_stop(step)          # a person, for some tools",
+   "    history += run(step)                          # code checks rights, then acts",
+   "return ask_person(goal, history)"
+  ],
+  "chart": {
+   "title": "Right tool picked from a very long list",
+   "labels": [
+    "All tools shown",
+    "Only the likely ones shown"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     13.6,
+     43.1
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "unit": "%",
+   "max": 50
+  },
+  "chartsrc": "Source: RAG-MCP, 2025.{5} The authors tested their own method.",
+  "evidence": "Fewer tools made the choice easier, and it was still wrong more than half the time. In another test, a leading 2024 agent solved the same shop task eight times in a row less than 25% of the time.{6}",
+  "stat": "3 times",
+  "statText": "as often the right tool, when an agent saw only the likely ones and not the whole list",
+  "short": "RAG-MCP, 2025. The authors tested their own method.",
+  "use": [
+   "Steps depend on what turns up",
+   "A person would also explore",
+   "Mistakes can be undone"
+  ],
+  "avoid": [
+   "You could write down the steps",
+   "It can act without a limit",
+   "Nobody reads the log"
+  ],
+  "fail": [
+   [
+    "It repeats the same step",
+    "Limit the steps, and stop on repeats"
+   ],
+   [
+    "Costs grow, as history is sent again",
+    "Shorten old results, and cache the start"
+   ],
+   [
+    "It says it is done when it is not",
+    "Let code check the result, not the claim"
+   ]
+  ],
+  "cost": "Grows with every step",
+  "speed": "Seconds to minutes",
+  "decides": "A model, each step",
+  "best": "Research, debugging",
+  "weak": "Wandering",
+  "notes": "In a tool loop the model picks every step. That is powerful when the steps depend on what turns up, and wasteful when they do not. Keep the list of tools short. In one test the right tool was picked 14 percent of the time from a full list and 43 percent when only the likely tools were shown. Put the limits in code: steps, minutes, money and rights."
+ },
+ {
+  "n": 7,
+  "h": 150,
+  "labels": [
+   [
+    236,
+    116,
+    "Step failed"
+   ]
+  ],
+  "name": "Plan first",
+  "where": "Is the path unknown?",
+  "tag": "The model writes the whole plan, somebody checks it, and then code runs it",
+  "title": "Check the plan while it is still cheap",
+  "lead": "The model writes down all steps before anything happens. Code or a person checks the plan, and only then does it run. You see mistakes before they cost anything.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "A goal"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "m",
+    "Write the plan"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "d",
+    "Check the plan"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "a",
+    "Done"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "p",
+    "Run step by step"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     394,
+     50
+    ],
+    [
+     394,
+     98
+    ]
+   ],
+   [
+    [
+     334,
+     123
+    ],
+    [
+     222,
+     123
+    ],
+    [
+     222,
+     50
+    ]
+   ],
+   [
+    [
+     454,
+     123
+    ],
+    [
+     608,
+     123
+    ],
+    [
+     608,
+     50
+    ]
+   ]
+  ],
+  "how": [
+   "Ask for a plan as a list of allowed steps, not as prose.",
+   "Let code check rights, order and cost. Let a person check risky plans.",
+   "If a step fails, stop and write a new plan from where you are."
+  ],
+  "code": [
+   "plan = model(goal, ALLOWED_STEPS)                # a list, not an essay",
+   "problems = check(plan)                           # rights, order, cost",
+   "if problems or plan.risky: plan = approve_or_edit(plan, problems)",
+   "for step in plan:",
+   "    if not run(step).ok: return replan(goal, done_so_far)"
+  ],
+  "chart": {
+   "title": "Plans written by a leading model of the time",
+   "labels": [
+    "Worked as written",
+    "Did not"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     12,
+     88
+    ]
+   ],
+   "hi": [
+    0
+   ],
+   "unit": "%",
+   "max": 101
+  },
+  "chartsrc": "Source: LLMs Can’t Plan, But Can Help Planning, 2024.{7} An average over formal planning puzzles.",
+  "evidence": "The authors do not say “never plan with a model”. They say: let it suggest plans, and let something else check them. Newer models plan better, and the advice still holds.",
+  "stat": "12%",
+  "statText": "of plans from a leading model of the time worked as written, in formal planning puzzles",
+  "short": "LLMs Can’t Plan, But Can Help Planning, 2024. A position paper. Newer models do better.",
+  "use": [
+   "Steps cost money or cannot be undone",
+   "A person must approve first",
+   "The job is long"
+  ],
+  "avoid": [
+   "The plan changes after every step",
+   "People approve without reading",
+   "The task takes two steps"
+  ],
+  "fail": [
+   [
+    "The plan skips a condition",
+    "Let code check what each step needs"
+   ],
+   [
+    "It follows a plan that no longer fits",
+    "Check again after every surprise"
+   ],
+   [
+    "The plan is too vague to check",
+    "Allow only named steps with inputs"
+   ]
+  ],
+  "cost": "One more call, then steps",
+  "speed": "Slow start",
+  "decides": "A model, once, then code",
+  "best": "Migrations, large changes",
+  "weak": "Plans nobody checks",
+  "notes": "Plan first means the model writes down all steps before anything runs. The value is in the check. In formal planning puzzles, about 12 percent of plans from a leading model of the time worked as written. Newer models plan better. The authors' advice still holds: let the model suggest, and let something else check. Ask for a list of allowed steps, because prose cannot be checked by code."
+ },
+ {
+  "n": 8,
+  "h": 150,
+  "labels": [],
+  "name": "Manager and workers",
+  "where": "Is the path unknown?",
+  "tag": "One agent splits the task, others do the parts, and it joins the results",
+  "title": "A team helps only when the work splits",
+  "lead": "A manager agent decides at run time what the parts are, gives them to workers and joins the results. It suits wide questions with separate parts. It is the most expensive design here.",
+  "nodes": [
+   [
+    0,
+    49,
+    90,
+    50,
+    "q",
+    "A big task"
+   ],
+   [
+    115,
+    49,
+    105,
+    50,
+    "m",
+    "Manager splits it"
+   ],
+   [
+    255,
+    0,
+    105,
+    40,
+    "m",
+    "Worker 1"
+   ],
+   [
+    255,
+    54,
+    105,
+    40,
+    "m",
+    "Worker 2"
+   ],
+   [
+    255,
+    108,
+    105,
+    40,
+    "m",
+    "Worker 3"
+   ],
+   [
+    395,
+    49,
+    110,
+    50,
+    "m",
+    "Manager joins it"
+   ],
+   [
+    543,
+    49,
+    131,
+    50,
+    "a",
+    "One result"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     90,
+     74
+    ],
+    [
+     115,
+     74
+    ]
+   ],
+   [
+    [
+     220,
+     74
+    ],
+    [
+     255,
+     74
+    ]
+   ],
+   [
+    [
+     238,
+     74
+    ],
+    [
+     238,
+     20
+    ],
+    [
+     255,
+     20
+    ]
+   ],
+   [
+    [
+     238,
+     74
+    ],
+    [
+     238,
+     128
+    ],
+    [
+     255,
+     128
+    ]
+   ],
+   [
+    [
+     360,
+     74
+    ],
+    [
+     395,
+     74
+    ]
+   ],
+   [
+    [
+     360,
+     20
+    ],
+    [
+     378,
+     20
+    ],
+    [
+     378,
+     74
+    ]
+   ],
+   [
+    [
+     360,
+     128
+    ],
+    [
+     378,
+     128
+    ],
+    [
+     378,
+     74
+    ]
+   ],
+   [
+    [
+     505,
+     74
+    ],
+    [
+     543,
+     74
+    ]
+   ]
+  ],
+  "how": [
+   "Give each worker a goal, a format, its limits and its sources.",
+   "Let workers return short findings with sources, not everything.",
+   "Limit the number of workers and the total cost in code."
+  ],
+  "code": [
+   "parts = manager.split(task, max_parts=5)          # decided at run time",
+   "found = run_together(*[worker(p, LIMITS) for p in parts])",
+   "result = manager.join(task, [f.summary for f in found])",
+   "return result if every_claim_has_source(result) else ask_person(task, result)"
+  ],
+  "chart": {
+   "title": "Average share of tasks solved, one agent against a manager with workers",
+   "labels": [
+    "Finance questions, splits well",
+    "Step-by-step planning"
+   ],
+   "series": [
+    "One agent",
+    "Manager and workers"
+   ],
+   "values": [
+    [
+     34.9,
+     56.8
+    ],
+    [
+     63.1,
+     28.2
+    ]
+   ],
+   "hi": [],
+   "unit": "%",
+   "max": 74
+  },
+  "chartsrc": "Source: Towards a Science of Scaling Agent Systems, 2025.{8} Nine models, with the same tools and token budget.",
+  "evidence": "The same design won clearly on one task and lost clearly on the other. One AI vendor reports a 90% gain on its own research test, and about 15 times the tokens of a chat.{10}",
+  "stat": "+81% or −50%",
+  "statText": "change from one agent to a manager with workers: finance questions, and step-by-step planning",
+  "short": "Towards a Science of Scaling Agent Systems, 2025. Nine models, same token budget.",
+  "use": [
+   "Parts are truly separate",
+   "The parts differ every time",
+   "The result is worth the cost"
+  ],
+  "avoid": [
+   "Each step needs the last one",
+   "Workers must share every detail",
+   "You always get the same parts"
+  ],
+  "fail": [
+   [
+    "Workers do the same thing twice",
+    "Give each one its own area and sources"
+   ],
+   [
+    "The manager trusts a wrong finding",
+    "Demand a source for every claim"
+   ],
+   [
+    "The parts are the same every time",
+    "Write them in code, and use (4)"
+   ]
+  ],
+  "cost": "Highest",
+  "speed": "Minutes",
+  "decides": "A model, for others",
+  "best": "Wide research",
+  "weak": "Work that does not split",
+  "notes": "A manager with workers helps when the task splits into separate parts. In a controlled study with the same token budget, it beat one agent by 81 percent on finance questions and lost by 50 percent on step-by-step planning. One AI vendor reports about 15 times the tokens of a chat. If the parts are the same every time, you do not need a manager. Write them in code."
+ },
+ {
+  "n": 9,
+  "h": 150,
+  "labels": [],
+  "name": "Handover",
+  "where": "Is the path unknown?",
+  "tag": "One agent passes the whole case to another, with a note",
+  "title": "Work gets lost where it changes hands",
+  "lead": "A front agent talks to the customer and passes the case to a specialist, who takes over completely. It keeps each agent small. The risk sits in the handover itself.",
+  "nodes": [
+   [
+    0,
+    0,
+    110,
+    50,
+    "q",
+    "A customer"
+   ],
+   [
+    162,
+    0,
+    120,
+    50,
+    "m",
+    "Front agent"
+   ],
+   [
+    334,
+    0,
+    120,
+    50,
+    "r",
+    "Handover note"
+   ],
+   [
+    543,
+    0,
+    131,
+    50,
+    "m",
+    "Specialist agent"
+   ],
+   [
+    334,
+    98,
+    120,
+    50,
+    "d",
+    "Passed on twice: a person"
+   ],
+   [
+    543,
+    98,
+    131,
+    50,
+    "a",
+    "Case closed"
+   ]
+  ],
+  "edges": [
+   [
+    [
+     110,
+     25
+    ],
+    [
+     162,
+     25
+    ]
+   ],
+   [
+    [
+     282,
+     25
+    ],
+    [
+     334,
+     25
+    ]
+   ],
+   [
+    [
+     454,
+     25
+    ],
+    [
+     543,
+     25
+    ]
+   ],
+   [
+    [
+     394,
+     50
+    ],
+    [
+     394,
+     98
+    ]
+   ],
+   [
+    [
+     608,
+     50
+    ],
+    [
+     608,
+     98
+    ]
+   ]
+  ],
+  "how": [
+   "Write the note as a form: who, what, what was tried, what was promised.",
+   "Say who owns the case now, and let only the owner act.",
+   "Count handovers, and send the case to a person after the second one."
+  ],
+  "code": [
+   "note = front.fill(NOTE_FORM, case)                 # a form, not the whole chat",
+   "if missing(note): return front.ask_customer(missing(note))",
+   "if case.handovers >= 2: return ask_person(case, note)",
+   "case.owner = SPECIALISTS[note.topic]              # only the owner may act",
+   "return case.owner.take(case, note)"
+  ],
+  "chart": {
+   "title": "Where teams of agents went wrong",
+   "labels": [
+    "How the system was designed",
+    "Between the agents",
+    "Checking the result"
+   ],
+   "series": [
+    "Share"
+   ],
+   "values": [
+    [
+     44.2,
+     32.3,
+     23.5
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "unit": "%",
+   "max": 51
+  },
+  "chartsrc": "Source: Why Do Multi-Agent LLM Systems Fail?, 2025.{9} More than 1,600 records from 7 open-source systems.",
+  "evidence": "Almost a third of the failures happened between agents, such as not asking when something was unclear. The largest group was design: unclear tasks, repeated steps, and no clear end.",
+  "stat": "32%",
+  "statText": "of failures in teams of agents happened between the agents",
+  "short": "Why Do Multi-Agent LLM Systems Fail?, 2025. Over 1,600 records from 7 open-source systems.",
+  "use": [
+   "Specialists need different rights",
+   "Topics are clearly separate",
+   "One owner at a time is enough"
+  ],
+  "avoid": [
+   "A router (3) would do",
+   "Agents can pass cases in a circle",
+   "Every agent sees everything"
+  ],
+  "fail": [
+   [
+    "The customer has to repeat everything",
+    "Make the note a form with required fields"
+   ],
+   [
+    "Cases go round in circles",
+    "Stop at the second handover"
+   ],
+   [
+    "Nobody owns the case",
+    "One owner at a time, stored in code"
+   ]
+  ],
+  "cost": "Medium",
+  "speed": "Seconds, plus waiting",
+  "decides": "A model, about the owner",
+  "best": "Service desks",
+  "weak": "Lost details",
+  "notes": "In a handover, one agent passes the whole case to another. In a study of more than 1,600 records from seven open-source systems, 32 percent of the failures happened between the agents, for example by not asking when something was unclear. Make the handover note a form with required fields, store the owner in code, and call a person after the second handover."
+ }
+]
