@@ -12,7 +12,7 @@
 
 Nine ways to arrange AI models, code and people. Each pattern gets a diagram, pseudocode, evidence and the ways it fails. It comes as a 21-page PDF, a 20-slide deck you can edit and present, an 80-second GIF of the slides and a small program that compares designs before you build them.
 
-**[Read the playbook (PDF)](Agent-patterns-playbook.pdf)** · **[Download the slide deck (PPTX)](https://github.com/seyhunak/agent-patterns-playbook/raw/main/Agent-patterns-playbook.pptx)** · **[Open the animated version (GIF)](Agent-patterns-playbook.gif)**
+**[Read the playbook (PDF)](Agent-patterns-playbook.pdf)** · **[Download the slide deck (PPTX)](https://github.com/seyhunak/agent-patterns-playbook/raw/main/Agent-patterns-playbook.pptx)** · **[Open the animated version (GIF)](Agent-patterns-playbook.gif)** · **[Read the blog post](https://seyhunakyurek.com/blog/agent-patterns-playbook)**
 
 ![Animated preview of all 20 slides, from the question of who decides the next step through the nine patterns, a worked example and a six-week plan](Agent-patterns-playbook.gif)
 
